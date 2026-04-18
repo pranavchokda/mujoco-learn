@@ -1,0 +1,42 @@
+<!--
+  cartpole.xml — Classic cart-pole (inverted pendulum on a sliding cart)
+  The cart slides along X; the pole is a hinge joint on top of the cart.
+  Used in: 03_control, 05_gymnasium
+-->
+<mujoco model="cartpole">
+
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <!-- Rail: a thin static box the cart rides on -->
+    <geom name="rail" type="box" size="2 0.01 0.01" pos="0 0 0" rgba="0.4 0.4 0.4 1"/>
+
+    <!-- Cart body slides along X -->
+    <body name="cart" pos="0 0 0">
+      <joint name="slider" type="slide" axis="1 0 0" range="-2 2" damping="0.5"/>
+      <geom name="cart" type="box" size="0.15 0.1 0.05" rgba="0.6 0.6 0.2 1"/>
+
+      <!-- Pole is attached to the top of the cart -->
+      <body name="pole" pos="0 0 0.05">
+        <joint name="hinge" type="hinge" axis="0 1 0" damping="0.01"/>
+        <geom name="pole" type="capsule" fromto="0 0 0  0 0 0.6" size="0.02" rgba="0.8 0.3 0.3 1"/>
+        <body name="tip" pos="0 0 0.6">
+          <geom name="tip" type="sphere" size="0.03" rgba="0.2 0.6 0.9 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Force applied to the cart along X -->
+    <motor name="force" joint="slider" gear="1" ctrlrange="-10 10"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="cart_pos"   joint="slider"/>
+    <jointvel name="cart_vel"   joint="slider"/>
+    <jointpos name="pole_angle" joint="hinge"/>
+    <jointvel name="pole_vel"   joint="hinge"/>
+  </sensor>
+
+</mujoco>

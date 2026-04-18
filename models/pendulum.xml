@@ -1,0 +1,35 @@
+<!--
+  pendulum.xml — Single pendulum
+  A rod attached to a fixed hinge joint, free to swing in the vertical plane.
+  Used in: 01_basics, 02_visualization, 03_control
+-->
+<mujoco model="pendulum">
+
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <!-- Fixed pivot point -->
+    <body name="pivot" pos="0 0 1">
+      <!-- Hinge joint: rotates around the Y axis -->
+      <joint name="hinge" type="hinge" axis="0 1 0" damping="0.1"/>
+      <!-- The rod: a capsule stretched along Z -->
+      <geom name="rod" type="capsule" fromto="0 0 0  0 0 -1" size="0.02" rgba="0.8 0.3 0.3 1"/>
+      <!-- A small sphere at the tip to visualize the end-effector -->
+      <body name="bob" pos="0 0 -1">
+        <geom name="bob" type="sphere" size="0.05" rgba="0.2 0.6 0.9 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Torque actuator on the hinge joint, control range ±2 Nm -->
+    <motor name="torque" joint="hinge" gear="1" ctrlrange="-2 2"/>
+  </actuator>
+
+  <sensor>
+    <!-- Joint angle and angular velocity -->
+    <jointpos  name="angle"    joint="hinge"/>
+    <jointvel  name="ang_vel"  joint="hinge"/>
+  </sensor>
+
+</mujoco>
